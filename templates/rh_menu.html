@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu RH</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark">
+    <div class="menu-container">
+        <div class="header">
+            <h2><i class="fa-solid fa-users-cog"></i> Menu RH</h2>
+            <button id="theme-toggle" class="theme-toggle" title="Alternar tema"><i class="fa-solid fa-moon"></i></button>
+        </div>
+        <div class="form-section">
+            <p style="color:#a0aec0;">Bem-vindo RH: <b>{{ usuario }}</b></p>
+            <ul class="menu-list">
+                <li><a href="{{ url_for('registrar_funcionario') }}" class="button-link"><i class="fa-solid fa-user-plus"></i> Registrar/Incluir Funcionário</a></li>
+                <li><a href="{{ url_for('consultar_funcionarios') }}" class="button-link"><i class="fa-solid fa-users"></i> Consultar Funcionários</a></li>
+                <li><a href="{{ url_for('logout') }}" class="button-link button-alt"><i class="fa-solid fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        <div class="footer">
+            © 2025 Sistema RH. Todos os direitos reservados.<br>
+            v3.2.1
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

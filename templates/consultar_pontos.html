@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar Meus Pontos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark">
+    <div class="content-container">
+        <div class="header">
+            <h2><i class="fa-solid fa-calendar-check"></i> Consultar Meus Pontos</h2>
+            <button id="theme-toggle" class="theme-toggle" title="Alternar tema"><i class="fa-solid fa-moon"></i></button>
+        </div>
+        <div class="form-section">
+            <form method="get">
+                <label for="data">Data</label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fa-solid fa-calendar"></i></span>
+                    <input type="date" id="data" name="data">
+                </div>
+                <button type="submit"><i class="fa-solid fa-search"></i> Consultar</button>
+            </form>
+            <!-- Exemplo de tabela de pontos -->
+            <div style="margin-top:20px;">
+                <table style="width:100%;color:#e2e8f0;background:#23243a;border-radius:8px;">
+                    <thead>
+                        <tr style="background:#2d2e42;">
+                            <th>Data</th>
+                            <th>Entrada 1</th>
+                            <th>Saída 1</th>
+                            <th>Entrada 2</th>
+                            <th>Saída 2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>20/08/2025</td>
+                            <td>09:00</td>
+                            <td>13:00</td>
+                            <td>14:00</td>
+                            <td>18:00</td>
+                        </tr>
+                        <!-- Adicione mais linhas conforme necessário -->
+                    </tbody>
+                </table>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="button-link button-alt" style="margin-top:14px;"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+        </div>
+        <div class="footer">
+            © 2025 Sistema RH. Todos os direitos reservados.<br>
+            v3.2.1
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeBtn = document.getElementById('theme-toggle');
+            // Aplica tema salvo ou padrão
+            if(localStorage.getItem('theme') === 'light') {
+                document.body.classList.remove('dark');
+                document.body.classList.add('light');
+            } else {
+                document.body.classList.remove('light');
+                document.body.classList.add('dark');
+            }
+            // Alternância de tema
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function() {
+                    if(document.body.classList.contains('dark')) {
+                        document.body.classList.remove('dark');
+                        document.body.classList.add('light');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        document.body.classList.remove('light');
+                        document.body.classList.add('dark');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                });
+            }
+            // Mostrar senha ao clicar duas vezes
+            const senhaInput = document.getElementById('senha');
+            if (senhaInput) {
+                senhaInput.addEventListener('dblclick', function() {
+                    senhaInput.type = senhaInput.type === 'password' ? 'text' : 'password';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

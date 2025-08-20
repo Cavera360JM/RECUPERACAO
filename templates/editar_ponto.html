@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Ponto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark">
+    <div class="content-container">
+        <div class="header">
+            <h2><i class="fa-solid fa-pen"></i> Editar Ponto</h2>
+            <button id="theme-toggle" class="theme-toggle" title="Alternar tema"><i class="fa-solid fa-moon"></i></button>
+        </div>
+        <div class="form-section">
+            <form method="post">
+                <label for="data">Data</label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fa-solid fa-calendar"></i></span>
+                    <input type="date" id="data" name="data" required>
+                </div>
+                <label for="entrada1">Entrada 1</label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fa-solid fa-sign-in-alt"></i></span>
+                    <input type="time" id="entrada1" name="entrada1">
+                </div>
+                <label for="saida1">Saída 1</label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fa-solid fa-sign-out-alt"></i></span>
+                    <input type="time" id="saida1" name="saida1">
+                </div>
+                <label for="entrada2">Entrada 2</label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fa-solid fa-sign-in-alt"></i></span>
+                    <input type="time" id="entrada2" name="entrada2">
+                </div>
+                <label for="saida2">Saída 2</label>
+                <div class="input-group">
+                    <span class="input-icon"><i class="fa-solid fa-sign-out-alt"></i></span>
+                    <input type="time" id="saida2" name="saida2">
+                </div>
+                <button type="submit"><i class="fa-solid fa-save"></i> Salvar Alterações</button>
+            </form>
+            <a href="{{ url_for('dashboard') }}" class="button-link button-alt" style="margin-top:14px;"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+        </div>
+        <div class="footer">
+            © 2025 Sistema RH. Todos os direitos reservados.<br>
+            v3.2.1
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

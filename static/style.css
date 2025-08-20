@@ -1,0 +1,281 @@
+:root {
+    --bg: #23243a;
+    --pattern: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='20' height='20' fill='%232d2e42' fill-opacity='0.25'/%3E%3C/svg%3E");
+    --container-bg: #23243a;
+    --header-bg: #6366f1;
+    --input-bg: #2d2e42;
+    --input-border: #444;
+    --input-placeholder: #a0aec0;
+    --text: #e2e8f0;
+    --text-light: #a0aec0;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --error-bg: #b91c1c;
+    --error-text: #fff;
+    --button-bg: #6366f1;
+    --button-hover: #4f46e5;
+    --button-alt-bg: #23243a;
+    --button-alt-border: #444;
+    --button-alt-hover: #2d2e42;
+}
+
+body {
+    background: var(--bg) var(--pattern);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.login-container, .menu-container, .content-container {
+    background: var(--container-bg);
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+    overflow: hidden;
+}
+
+.header {
+    background: var(--header-bg);
+    padding: 24px 32px 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header .icon {
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.header p {
+    color: #e0e7ff;
+    font-size: 1rem;
+    margin: 8px 0 0 0;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #fff;
+    cursor: pointer;
+    margin-left: 12px;
+    transition: color 0.2s;
+}
+.theme-toggle:hover {
+    color: #c7d2fe;
+}
+
+.form-section {
+    padding: 32px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-light);
+    font-size: 0.98rem;
+    font-weight: 500;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-group .input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--input-placeholder);
+    font-size: 1rem;
+}
+
+input[type="text"], input[type="password"], input[type="date"], input[type="time"] {
+    width: 100%;
+    padding: 10px 12px 10px 38px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 0;
+    outline: none;
+    transition: border 0.2s;
+}
+input[type="text"]:focus, input[type="password"]:focus, input[type="date"]:focus, input[type="time"]:focus {
+    border: 1.5px solid var(--primary);
+}
+input::placeholder {
+    color: var(--input-placeholder);
+    opacity: 1;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+button, .button-link {
+    width: 100%;
+    background: var(--button-bg);
+    color: #fff;
+    border: none;
+    padding: 12px 0;
+    border-radius: 6px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px 0 0 0;
+    transition: background 0.2s;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+button:hover, .button-link:hover {
+    background: var(--button-hover);
+}
+
+.button-alt {
+    background: var(--button-alt-bg);
+    border: 1px solid var(--button-alt-border);
+    color: var(--text-light);
+    margin: 0 0 0 0;
+}
+.button-alt:hover {
+    background: var(--button-alt-hover);
+    color: #fff;
+}
+
+.social-login {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0 0 0;
+}
+.social-login button {
+    flex: 1;
+    background: var(--button-alt-bg);
+    border: 1px solid var(--button-alt-border);
+    color: var(--text-light);
+    font-size: 1rem;
+    padding: 10px 0;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+.social-login button:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 24px 0 10px 0;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #444;
+}
+.divider:not(:empty)::before {
+    margin-right: 8px;
+}
+.divider:not(:empty)::after {
+    margin-left: 8px;
+}
+.divider span {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.error {
+    color: var(--error-text);
+    background: var(--error-bg);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+ul.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+ul.menu-list li {
+    margin: 14px 0;
+}
+ul.menu-list li a, ul.menu-list li button {
+    width: 100%;
+}
+
+.footer {
+    background: #1a1b2e;
+    color: #a0aec0;
+    text-align: center;
+    font-size: 0.95rem;
+    padding: 18px 0 8px 0;
+    border-radius: 0 0 16px 16px;
+    margin-top: 18px;
+}
+
+@media (max-width: 500px) {
+    .login-container, .menu-container, .content-container {
+        max-width: 98vw;
+        margin: 20px auto;
+        border-radius: 0;
+        padding: 0;
+    }
+    .header, .form-section {
+        padding: 18px 10px;
+    }
+}
+
+body.light {
+    --bg: #f4f4f4;
+    --pattern: none;
+    --container-bg: #fff;
+    --header-bg: #6366f1;
+    --input-bg: #f4f4f4;
+    --input-border: #bbb;
+    --input-placeholder: #888;
+    --text: #23243a;
+    --text-light: #6366f1;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --error-bg: #e74c3c;
+    --error-text: #fff;
+    --button-bg: #6366f1;
+    --button-hover: #4f46e5;
+    --button-alt-bg: #f4f4f4;
+    --button-alt-border: #bbb;
+    --button-alt-hover: #e0e7ff;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar Funcionários</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark">
+    <div class="content-container">
+        <div class="header">
+            <h2><i class="fa-solid fa-users"></i> Consultar Funcionários</h2>
+            <button id="theme-toggle" class="theme-toggle" title="Alternar tema"><i class="fa-solid fa-moon"></i></button>
+        </div>
+        <div class="form-section">
+            <!-- Exemplo de tabela de funcionários -->
+            <div style="margin-top:10px;">
+                <table style="width:100%;color:#e2e8f0;background:#23243a;border-radius:8px;">
+                    <thead>
+                        <tr style="background:#2d2e42;">
+                            <th>Nome</th>
+                            <th>Departamento</th>
+                            <th>Central de Custos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Funcionário Teste</td>
+                            <td>TI</td>
+                            <td>CC-004 (Desenvolvimento)</td>
+                        </tr>
+                        <!-- Adicione mais linhas conforme necessário -->
+                    </tbody>
+                </table>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="button-link button-alt" style="margin-top:14px;"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+        </div>
+        <div class="footer">
+            © 2025 Sistema RH. Todos os direitos reservados.<br>
+            v3.2.1
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
