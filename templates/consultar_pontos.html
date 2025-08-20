@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="dark">
+<body>
     <div class="content-container">
         <div class="header">
             <h2><i class="fa-solid fa-calendar-check"></i> Consultar Meus Pontos</h2>
@@ -34,14 +34,21 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>20/08/2025</td>
-                            <td>09:00</td>
-                            <td>13:00</td>
-                            <td>14:00</td>
-                            <td>18:00</td>
-                        </tr>
-                        <!-- Adicione mais linhas conforme necessário -->
+                        {% for data, pontos in registros.items() %}
+                            {% for ponto in pontos %}
+                            <tr>
+                                <td>{{ data }}</td>
+                                <td>{{ formatar_hora(ponto['entrada1']) }}</td>
+                                <td>{{ formatar_hora(ponto['saida1']) }}</td>
+                                <td>{{ formatar_hora(ponto['entrada2']) }}</td>
+                                <td>{{ formatar_hora(ponto['saida2']) }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align:center;">Nenhum ponto registrado.</td>
+                            </tr>
+                        {% endfor %}
                     </tbody>
                 </table>
             </div>
@@ -53,39 +60,5 @@
         </div>
     </div>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const themeBtn = document.getElementById('theme-toggle');
-            // Aplica tema salvo ou padrão
-            if(localStorage.getItem('theme') === 'light') {
-                document.body.classList.remove('dark');
-                document.body.classList.add('light');
-            } else {
-                document.body.classList.remove('light');
-                document.body.classList.add('dark');
-            }
-            // Alternância de tema
-            if (themeBtn) {
-                themeBtn.addEventListener('click', function() {
-                    if(document.body.classList.contains('dark')) {
-                        document.body.classList.remove('dark');
-                        document.body.classList.add('light');
-                        localStorage.setItem('theme', 'light');
-                    } else {
-                        document.body.classList.remove('light');
-                        document.body.classList.add('dark');
-                        localStorage.setItem('theme', 'dark');
-                    }
-                });
-            }
-            // Mostrar senha ao clicar duas vezes
-            const senhaInput = document.getElementById('senha');
-            if (senhaInput) {
-                senhaInput.addEventListener('dblclick', function() {
-                    senhaInput.type = senhaInput.type === 'password' ? 'text' : 'password';
-                });
-            }
-        });
-    </script>
 </body>
 </html>

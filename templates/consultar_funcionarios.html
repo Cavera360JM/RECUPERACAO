@@ -6,33 +6,62 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="dark">
+<body>
     <div class="content-container">
         <div class="header">
             <h2><i class="fa-solid fa-users"></i> Consultar Funcionários</h2>
             <button id="theme-toggle" class="theme-toggle" title="Alternar tema"><i class="fa-solid fa-moon"></i></button>
         </div>
         <div class="form-section">
-            <!-- Exemplo de tabela de funcionários -->
-            <div style="margin-top:10px;">
-                <table style="width:100%;color:#e2e8f0;background:#23243a;border-radius:8px;">
-                    <thead>
-                        <tr style="background:#2d2e42;">
-                            <th>Nome</th>
-                            <th>Departamento</th>
-                            <th>Central de Custos</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Funcionário Teste</td>
-                            <td>TI</td>
-                            <td>CC-004 (Desenvolvimento)</td>
-                        </tr>
-                        <!-- Adicione mais linhas conforme necessário -->
-                    </tbody>
-                </table>
-            </div>
+            <table style="width:100%;color:#e2e8f0;background:#23243a;border-radius:8px;">
+                <thead>
+                    <tr style="background:#2d2e42;">
+                        <th>Nome</th>
+                        <th>Departamento</th>
+                        <th>Central de Custos</th>
+                        <th>Pontos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for funcionario in funcionarios %}
+                    <tr>
+                        <td>{{ funcionario.nome }}</td>
+                        <td>{{ funcionario.departamento }}</td>
+                        <td>{{ funcionario.central_custos }}</td>
+                        <td>
+                            <table style="width:100%;background:none;color:#e2e8f0;">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Entrada 1</th>
+                                        <th>Saída 1</th>
+                                        <th>Entrada 2</th>
+                                        <th>Saída 2</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for data, pontos in funcionario.pontos.items() %}
+                                        {% for ponto in pontos %}
+                                        <tr>
+                                            <td>{{ data }}</td>
+                                            <td>{{ formatar_hora(ponto['entrada1']) }}</td>
+                                            <td>{{ formatar_hora(ponto['saida1']) }}</td>
+                                            <td>{{ formatar_hora(ponto['entrada2']) }}</td>
+                                            <td>{{ formatar_hora(ponto['saida2']) }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="5" style="text-align:center;">Nenhum ponto registrado.</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
             <a href="{{ url_for('dashboard') }}" class="button-link button-alt" style="margin-top:14px;"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
         </div>
         <div class="footer">

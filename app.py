@@ -135,5 +135,30 @@ def consultar_funcionarios():
         })
     return render_template('consultar_funcionarios.html', funcionarios=funcionarios, formatar_hora=formatar_hora)
 
+# --- Outras rotas de menu (apenas exemplo, podem ser implementadas depois) ---
+@app.route('/registrar_funcionario')
+def registrar_funcionario():
+    return "<h2>Registrar/Incluir Funcionário (RH)</h2><a href='/dashboard'>Voltar</a>"
+
+@app.route('/editar_ponto')
+def editar_ponto():
+    return "<h2>Editar Ponto (Funcionário)</h2><a href='/dashboard'>Voltar</a>"
+
+@app.route('/consultar_pontos_central')
+def consultar_pontos_central():
+    return "<h2>Consultar Pontos por Central de Custos (Coordenador)</h2><a href='/dashboard'>Voltar</a>"
+
+@app.route('/consultar_pontos_departamento')
+def consultar_pontos_departamento():
+    return "<h2>Consultar Pontos por Departamento (Coordenador)</h2><a href='/dashboard'>Voltar</a>"
+
+@app.route('/consultar_pontos_periodo')
+def consultar_pontos_periodo():
+    return "<h2>Consultar Pontos por Período (Coordenador)</h2><a href='/dashboard'>Voltar</a>"
+
+@app.route('/editar_ponto_funcionario')
+def editar_ponto_funcionario():
+    return "<h2>Adicionar/Editar Ponto de Funcionário (Coordenador)</h2><a href='/dashboard'>Voltar</a>"
+
 if __name__ == '__main__':
     app.run(debug=True)
